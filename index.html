@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusAI — Chat Interface</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Particle Canvas Background -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">NexusAI</span>
+      </div>
+      <button class="btn-new-chat" id="btnNewChatSidebar" title="New Chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        New Chat
+      </button>
+    </div>
+
+    <div class="sidebar-section-title">Recent Conversations</div>
+
+    <nav class="chat-history" id="chatHistory">
+      <!-- Dynamically populated -->
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="ai-status">
+        <span class="status-dot"></span>
+        <span>NexusAI Online</span>
+      </div>
+      <div class="sidebar-version">v2.4.1</div>
+    </div>
+  </aside>
+
+  <!-- Main App -->
+  <div class="app-container" id="appContainer">
+
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <button class="hamburger-btn" id="hamburgerBtn" title="Menu" aria-label="Toggle sidebar">
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+      </button>
+
+      <div class="topbar-center">
+        <span class="topbar-logo-icon">⬡</span>
+        <span class="topbar-title">NexusAI</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="ai-status-badge">
+          <span class="status-dot-small"></span>
+          Online
+        </div>
+      </div>
+    </header>
+
+    <!-- Chat Area -->
+    <main class="chat-main" id="chatMain">
+
+      <!-- Welcome / Empty State -->
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-glyph">⬡</div>
+        <h1 class="welcome-title">NexusAI</h1>
+        <p class="welcome-subtitle">Futuristic AI at your command.<br>Ask anything to begin.</p>
+        <div class="welcome-suggestions">
+          <button class="suggestion-chip" data-text="Jelaskan konsep quantum computing secara sederhana.">
+            ⚛ Quantum Computing
+          </button>
+          <button class="suggestion-chip" data-text="Tulis kode Python untuk sorting algorithm yang efisien.">
+            &lt;/&gt; Write Code
+          </button>
+          <button class="suggestion-chip" data-text="Bantu saya brainstorm ide startup teknologi yang inovatif.">
+            ⚡ Brainstorm Ideas
+          </button>
+          <button class="suggestion-chip" data-text="Apa tren AI terbesar di tahun 2025?">
+            ◈ AI Trends 2025
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages Container -->
+      <div class="messages-container" id="messagesContainer">
+        <!-- Messages injected here -->
+      </div>
+
+    </main>
+
+    <!-- Input Area -->
+    <footer class="input-area" id="inputArea">
+      <div class="input-wrapper">
+        <div class="input-box-outer" id="inputBoxOuter">
+          <div class="input-inner-bg">
+            <textarea
+              class="chat-input"
+              id="chatInput"
+              placeholder="Message NexusAI..."
+              rows="1"
+              autocomplete="off"
+              spellcheck="false"
+            ></textarea>
+            <button class="send-btn" id="sendBtn" title="Send" aria-label="Send message">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="input-hint">NexusAI can make mistakes. Verify important information.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Click Sound (Web Audio API – generated, no file needed) -->
+  <script src="script.js"></script>
+</body>
+</html>
